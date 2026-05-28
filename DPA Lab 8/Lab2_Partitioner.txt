@@ -1,0 +1,7 @@
+Lab 2: Custom Partitioner
+Objective: Route web log data to specific reducers based on the month of the request.
+
+Implementation Details:
+I implemented a custom `MonthPartitioner` to override Hadoop's default hash-based partitioning logic. In the Driver, I explicitly set the number of Reduce tasks to exactly 12 (`job.setNumReduceTasks(12)`).
+
+During the map phase, the Mapper extracts the IP address as the key and the 3-letter month abbreviation (e.g., "Apr") as the value. The Partitioner intercepts this output and maps the month string to a specific integer from 0 to 11 using a configured HashMap. This guarantees that all logs for January go to `part-r-00000`, April goes to `part-r-00003`, and so on, creating cleanly separated monthly output files.

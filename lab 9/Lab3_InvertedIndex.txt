@@ -1,0 +1,7 @@
+Lab 3: Inverted Index
+Objective: Build a reverse search index mapping words back to their source locations.
+
+Implementation Details:
+I created an IndexMapper that accepts a `LongWritable` key (representing the byte offset/line number) and a `Text` value (the line itself). Using the `FileSplit` context, the Mapper dynamically retrieves the name of the file being processed. It tokenizes the text and outputs each individual word as the key, and a custom string formatted as "filename@line_number" as the value.
+
+The `IndexReducer` receives all the locations associated with a specific word. It iterates through the iterable list of locations and uses a StringBuffer to concatenate them into a single, highly readable string separated by semicolons (e.g., "shakespeare@0;shakespeare@12;").

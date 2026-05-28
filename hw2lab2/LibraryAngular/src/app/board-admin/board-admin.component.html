@@ -1,0 +1,26 @@
+<div class="container">
+  <header class="jumbotron">
+    <h3>Admin - Manage Books</h3>
+  </header>
+  <div *ngIf="message" class="alert alert-info">{{ message }}</div>
+  <div class="form-inline mb-3">
+    <input class="form-control mr-2" [(ngModel)]="newTitle" placeholder="Title" />
+    <input class="form-control mr-2" [(ngModel)]="newAuthor" placeholder="Author" />
+    <button class="btn btn-success" (click)="addBook()">Add Book</button>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let book of books">
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.available ? 'Available' : 'Borrowed' }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteBook(book.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

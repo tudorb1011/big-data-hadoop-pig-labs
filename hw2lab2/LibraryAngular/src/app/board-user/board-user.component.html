@@ -1,0 +1,24 @@
+<div class="container">
+  <header class="jumbotron">
+    <h3>Book List</h3>
+  </header>
+  <div *ngIf="message" class="alert alert-info">{{ message }}</div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th><th>Author</th><th>Status</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let book of books">
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.available ? 'Available' : 'Borrowed' }}</td>
+        <td>
+          <button *ngIf="book.available" class="btn btn-primary btn-sm" (click)="borrow(book.id)">Borrow</button>
+          <button *ngIf="!book.available" class="btn btn-secondary btn-sm" (click)="return(book.id)">Return</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
